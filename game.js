@@ -183,7 +183,7 @@ function createBricks() {
 
 // Rompe como máximo un bloque por frame. Invierte el eje de menor solapamiento
 // y recoloca la bola fuera del bloque para que no quede atrapada dentro.
-function hitBrick() {
+function hitBrick(now) {
   const ball = state.ball;
   const b = { x: ball.x, y: ball.y, w: ball.size, h: ball.size };
 
@@ -215,14 +215,14 @@ function hitBrick() {
     }
 
     brick.alive = false;
-    state.explosions.push({ x: brick.x, y: brick.y, color: brick.color, start: performance.now() });
+    state.explosions.push({ x: brick.x, y: brick.y, color: brick.color, start: now });
     state.score += POINTS_PER_BRICK;
     playSound('break');
     return;
   }
 }
 
-function updateBall(dt) {
+function updateBall(dt, now) {
   const ball = state.ball;
   ball.x += ball.vx * dt;
   ball.y += ball.vy * dt;
@@ -245,7 +245,7 @@ function updateBall(dt) {
     playSound('bounce');
   }
 
-  hitBrick();
+  hitBrick(now);
   if (state.bricks.every((brick) => !brick.alive)) {
     state.mode = 'won';
     return;
@@ -282,7 +282,7 @@ function update(dt, now) {
     attachBallToPaddle();
   } else if (state.mode === 'playing') {
     updatePaddle(dt);
-    updateBall(dt);
+    updateBall(dt, now);
   }
 }
 
@@ -310,7 +310,7 @@ function drawExplosions(now) {
   for (const ex of state.explosions) {
     const frames = EXPLOSION_FRAMES[ex.color];
     const progress = (now - ex.start) / EXPLOSION_DURATION;
-    const index = Math.min(frames.length - 1, Math.floor(progress * frames.length));
+    const index = clamp(Math.floor(progress * frames.length), 0, frames.length - 1);
     drawFrame(ctx, frames[index], ex.x, ex.y, BRICK_W, BRICK_H);
   }
 }
@@ -349,7 +349,7 @@ function drawStateMessage() {
 }
 
 function draw(now) {
-  ctx.fillStyle = '#000';
+  ctx.fillStyle = '#333';
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
   drawHud();
 

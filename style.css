@@ -22,6 +22,6 @@ body {
   display: block;
   width: min(100vw, calc(100vh * 448 / 512));
   height: auto;
-  background: #000;
+  background: #333;
   image-rendering: pixelated;
 }
