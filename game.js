@@ -300,8 +300,18 @@ function drawHud() {
   ctx.textAlign = 'left';
   ctx.fillText(`PUNTOS ${state.score}`, 12, HUD_H / 2);
 
+  // Vidas: una bola del spritesheet por vida, alineadas a la derecha.
+  const lifeSize = 14;
+  const lifeGap = 6;
+  const livesW = state.lives * lifeSize + Math.max(0, state.lives - 1) * lifeGap;
+  const livesX = CANVAS_W - 12 - livesW;
+  const lifeY = (HUD_H - lifeSize) / 2;
+  for (let i = 0; i < state.lives; i++) {
+    drawSprite(ctx, 'ball', livesX + i * (lifeSize + lifeGap), lifeY, lifeSize, lifeSize);
+  }
+
   ctx.textAlign = 'right';
-  ctx.fillText(`VIDAS ${state.lives}`, CANVAS_W - 12, HUD_H / 2);
+  ctx.fillText('VIDAS', livesX - 10, HUD_H / 2);
 }
 
 // Reparte los frames de EXPLOSION_FRAMES[color] a lo largo de EXPLOSION_DURATION.
