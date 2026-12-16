@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  overflow: hidden;
+}
+
+/* Lienzo lógico de 448×512 escalado al espacio disponible sin perder la proporción. */
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 448 / 512));
+  height: auto;
+  background: #000;
+  image-rendering: pixelated;
+}
