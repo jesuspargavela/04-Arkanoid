@@ -14,7 +14,9 @@ const ROW_COLORS = ['red', 'yellow', 'cyan', 'magenta', 'hotpink', 'green'];
 const PADDLE_W = 81, PADDLE_H = 7, PADDLE_Y = 480;
 const PADDLE_SPEED = 420;     // px/s
 const BALL_SIZE = 10;
-const BALL_SPEED = 300;       // px/s, módulo constante del vector velocidad
+// Velocidad de la bola en cada nivel, en px/s (el índice 0 es el nivel 1).
+// No superar 510 px/s: la bola podría atravesar la pala en un frame.
+const LEVEL_SPEEDS = [300, 340, 380, 420, 460];
 const MAX_BOUNCE_ANGLE = Math.PI / 3; // 60° respecto a la vertical
 const START_LIVES = 3;
 const POINTS_PER_BRICK = 10;
@@ -24,7 +26,8 @@ const MAX_DT = 1 / 30;        // s, tope del delta time por frame
 // Estado
 // ---------------------------------------------------------------------------
 const state = {
-  mode: 'ready',              // 'ready' | 'playing' | 'paused' | 'won' | 'lost'
+  mode: 'ready',              // 'ready' | 'playing' | 'paused' | 'cleared' | 'won' | 'lost'
+  level: 1,                   // nivel actual, de 1 a LEVEL_SPEEDS.length
   score: 0,
   lives: START_LIVES,
   paddle: { x: (CANVAS_W - PADDLE_W) / 2, y: PADDLE_Y, w: PADDLE_W, h: PADDLE_H },
@@ -82,9 +85,11 @@ canvas.addEventListener('mousemove', (e) => {
 
 canvas.addEventListener('mousedown', () => onAction());
 
-// Espacio o clic: lanza la bola en `ready` y reinicia la partida en `won` / `lost`.
+// Espacio o clic: lanza la bola en `ready`, pasa de nivel en `cleared`
+// y reinicia la partida en `won` / `lost`.
 function onAction() {
   if (state.mode === 'ready') launchBall();
+  else if (state.mode === 'cleared') startLevel(state.level + 1);
   else if (state.mode === 'won' || state.mode === 'lost') resetGame();
 }
 
@@ -126,9 +131,14 @@ function attachBallToPaddle() {
   ball.vy = 0;
 }
 
+// Módulo del vector velocidad de la bola en el nivel actual.
+function ballSpeed() {
+  return LEVEL_SPEEDS[state.level - 1];
+}
+
 function launchBall() {
   state.ball.vx = 0;
-  state.ball.vy = -BALL_SPEED;
+  state.ball.vy = -ballSpeed();
   state.mode = 'playing';
 }
 
@@ -159,8 +169,8 @@ function bounceOffPaddle() {
   const offset = clamp((ballCenter - paddleCenter) / (paddle.w / 2), -1, 1);
   const angle = offset * MAX_BOUNCE_ANGLE;
 
-  ball.vx = BALL_SPEED * Math.sin(angle);
-  ball.vy = -BALL_SPEED * Math.cos(angle); // siempre hacia arriba
+  ball.vx = ballSpeed() * Math.sin(angle);
+  ball.vy = -ballSpeed() * Math.cos(angle); // siempre hacia arriba
   ball.y = paddle.y - ball.size;           // fuera de la pala
   playSound('bounce');
 }
@@ -247,7 +257,7 @@ function updateBall(dt, now) {
 
   hitBrick(now);
   if (state.bricks.every((brick) => !brick.alive)) {
-    state.mode = 'won';
+    state.mode = state.level < LEVEL_SPEEDS.length ? 'cleared' : 'won';
     return;
   }
 
@@ -262,21 +272,28 @@ function updateExplosions(now) {
   state.explosions = state.explosions.filter((ex) => now - ex.start < EXPLOSION_DURATION);
 }
 
-// Nueva partida: 0 puntos, START_LIVES vidas y la cuadrícula completa.
-function resetGame() {
-  state.score = 0;
-  state.lives = START_LIVES;
+// Prepara un nivel: cuadrícula completa y bola en la pala.
+// No toca la puntuación ni las vidas, que se conservan entre niveles.
+function startLevel(level) {
+  state.level = level;
   state.bricks = createBricks();
   state.explosions = [];
   state.mode = 'ready';
   attachBallToPaddle();
 }
 
+// Nueva partida: 0 puntos, START_LIVES vidas y nivel 1.
+function resetGame() {
+  state.score = 0;
+  state.lives = START_LIVES;
+  startLevel(1);
+}
+
 function update(dt, now) {
   updateExplosions(now);
 
   // La pala y la bola solo se mueven en `ready` y `playing`;
-  // en `paused`, `won` y `lost` quedan congeladas.
+  // en `paused`, `cleared`, `won` y `lost` quedan congeladas.
   if (state.mode === 'ready') {
     updatePaddle(dt);
     attachBallToPaddle();
@@ -299,6 +316,9 @@ function drawHud() {
 
   ctx.textAlign = 'left';
   ctx.fillText(`PUNTOS ${state.score}`, 12, HUD_H / 2);
+
+  ctx.textAlign = 'center';
+  ctx.fillText(`NIVEL ${state.level}/${LEVEL_SPEEDS.length}`, CANVAS_W / 2, HUD_H / 2);
 
   // Vidas: una bola del spritesheet por vida, alineadas a la derecha.
   const lifeSize = 14;
@@ -353,6 +373,9 @@ function drawStateMessage() {
   switch (state.mode) {
     case 'ready':  drawOverlay(null, 'Pulsa Espacio o haz clic para lanzar', false); break;
     case 'paused': drawOverlay('PAUSA', 'Pulsa P para continuar', true); break;
+    case 'cleared':
+      drawOverlay(`¡NIVEL ${state.level} SUPERADO!`, 'Pulsa Espacio o haz clic para continuar', true);
+      break;
     case 'won':    drawOverlay('¡HAS GANADO!', RESTART_HINT, true); break;
     case 'lost':   drawOverlay('GAME OVER', RESTART_HINT, true); break;
   }
@@ -371,7 +394,7 @@ function draw(now) {
   const p = state.paddle;
   drawSprite(ctx, 'paddle', p.x, p.y, p.w, p.h);
 
-  if (state.mode !== 'lost' && state.mode !== 'won') {
+  if (!['cleared', 'won', 'lost'].includes(state.mode)) {
     const b = state.ball;
     drawSprite(ctx, 'ball', b.x, b.y, b.size, b.size);
   }

@@ -1,6 +1,6 @@
 # SPEC 02 — Cinco niveles con velocidad creciente
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-19
 > **Objetivo:** Una partida de 5 niveles consecutivos en la que la bola es más rápida en cada nivel.
@@ -69,19 +69,19 @@ En `cleared` la pala queda congelada, la bola no se dibuja y P no hace nada, igu
 
 ## Criterios de aceptación
 
-- [ ] El juego carga sin errores en consola y empieza en el nivel 1, con la bola a 300 px/s.
-- [ ] El HUD muestra `NIVEL 1/5` centrado al empezar y se actualiza en cada nivel.
-- [ ] Con 3900 puntos y 3 vidas, los textos del HUD no se solapan.
-- [ ] Romper el último bloque de los niveles 1 a 4 muestra `¡NIVEL N SUPERADO!`, donde N es el nivel completado.
-- [ ] En `cleared` el juego no avanza hasta pulsar Espacio o hacer clic, y pulsar P no tiene efecto.
-- [ ] Al continuar, aparecen 78 bloques y la bola está sobre la pala, sin lanzar.
-- [ ] La puntuación y las vidas son las mismas antes y después de cambiar de nivel.
-- [ ] La velocidad de la bola es 300, 340, 380, 420 y 460 px/s en los niveles 1 a 5, tanto al lanzarla como tras rebotar en la pala.
-- [ ] Perder una vida mantiene el nivel actual y los bloques ya rotos.
-- [ ] Romper el último bloque del nivel 5 muestra `¡HAS GANADO!`.
-- [ ] Completar los 5 niveles da exactamente 3900 puntos.
-- [ ] Reiniciar desde `GAME OVER` o `¡HAS GANADO!` empieza en el nivel 1, con 0 puntos, 3 vidas y 78 bloques.
-- [ ] En el nivel 5 la bola no atraviesa la pala ni los bloques.
+- [x] El juego carga sin errores en consola y empieza en el nivel 1, con la bola a 300 px/s.
+- [x] El HUD muestra `NIVEL 1/5` centrado al empezar y se actualiza en cada nivel.
+- [x] Con 3900 puntos y 3 vidas, los textos del HUD no se solapan.
+- [x] Romper el último bloque de los niveles 1 a 4 muestra `¡NIVEL N SUPERADO!`, donde N es el nivel completado.
+- [x] En `cleared` el juego no avanza hasta pulsar Espacio o hacer clic, y pulsar P no tiene efecto.
+- [x] Al continuar, aparecen 78 bloques y la bola está sobre la pala, sin lanzar.
+- [x] La puntuación y las vidas son las mismas antes y después de cambiar de nivel.
+- [x] La velocidad de la bola es 300, 340, 380, 420 y 460 px/s en los niveles 1 a 5, tanto al lanzarla como tras rebotar en la pala.
+- [x] Perder una vida mantiene el nivel actual y los bloques ya rotos.
+- [x] Romper el último bloque del nivel 5 muestra `¡HAS GANADO!`.
+- [x] Completar los 5 niveles da exactamente 3900 puntos.
+- [x] Reiniciar desde `GAME OVER` o `¡HAS GANADO!` empieza en el nivel 1, con 0 puntos, 3 vidas y 78 bloques.
+- [x] En el nivel 5 la bola no atraviesa la pala ni los bloques.
 
 ## Decisiones
 
