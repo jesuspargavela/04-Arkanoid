@@ -101,24 +101,24 @@ En `ready` la bola permanece centrada sobre la pala y se mueve con ella.
 
 ## Criterios de aceptación
 
-- [ ] Al servir la carpeta por HTTP y abrir `index.html`, el juego carga sin errores en consola.
-- [ ] El proyecto no tiene dependencias externas ni paso de build: solo `index.html`, `style.css`, `game.js` y `assets/`.
-- [ ] El canvas mide 448×512 lógicos y conserva la proporción al cambiar el tamaño de la ventana.
-- [ ] Al empezar hay 78 bloques en 6 filas de 13, con los colores red, yellow, cyan, magenta, hotpink y green de arriba abajo.
-- [ ] El HUD muestra la puntuación `0` y 3 vidas al empezar.
-- [ ] La pala se mueve con ←/→, con A/D y con el ratón, y nunca sale del canvas.
-- [ ] En `ready` la bola sigue a la pala. Espacio o clic la lanza hacia arriba.
-- [ ] La bola rebota en las paredes izquierda, derecha y superior, y suena `ball-bounce.mp3`.
-- [ ] Golpear la bola con el centro de la pala la devuelve casi vertical. Golpearla con un extremo la desvía hacia ese lado, como mucho 60°.
-- [ ] Romper un bloque suma exactamente 10 puntos, suena `break-sound.mp3` y se reproduce su animación de 150 ms.
-- [ ] Un bloque roto no vuelve a colisionar.
-- [ ] Si la bola cae por debajo del canvas, se resta una vida y la bola vuelve a la pala en `ready`.
-- [ ] Al perder la tercera vida aparece `GAME OVER`.
-- [ ] Al romper los 78 bloques aparece `¡HAS GANADO!`.
-- [ ] Pulsar P durante el juego congela bola y pala y muestra `PAUSA`. Pulsar P de nuevo reanuda la partida.
-- [ ] En `won` o `lost`, Espacio o clic reinicia con 0 puntos, 3 vidas y 78 bloques.
-- [ ] La velocidad de la bola es la misma en monitores de 60 Hz y de 144 Hz.
-- [ ] Si el navegador bloquea el audio, el juego sigue funcionando sin errores no capturados.
+- [x] Al servir la carpeta por HTTP y abrir `index.html`, el juego carga sin errores en consola.
+- [x] El proyecto no tiene dependencias externas ni paso de build: solo `index.html`, `style.css`, `game.js` y `assets/`.
+- [x] El canvas mide 448×512 lógicos y conserva la proporción al cambiar el tamaño de la ventana.
+- [x] Al empezar hay 78 bloques en 6 filas de 13, con los colores red, yellow, cyan, magenta, hotpink y green de arriba abajo.
+- [x] El HUD muestra la puntuación `0` y 3 vidas al empezar.
+- [x] La pala se mueve con ←/→, con A/D y con el ratón, y nunca sale del canvas.
+- [x] En `ready` la bola sigue a la pala. Espacio o clic la lanza hacia arriba.
+- [x] La bola rebota en las paredes izquierda, derecha y superior, y suena `ball-bounce.mp3`.
+- [x] Golpear la bola con el centro de la pala la devuelve casi vertical. Golpearla con un extremo la desvía hacia ese lado, como mucho 60°.
+- [x] Romper un bloque suma exactamente 10 puntos, suena `break-sound.mp3` y se reproduce su animación de 150 ms.
+- [x] Un bloque roto no vuelve a colisionar.
+- [x] Si la bola cae por debajo del canvas, se resta una vida y la bola vuelve a la pala en `ready`.
+- [x] Al perder la tercera vida aparece `GAME OVER`.
+- [x] Al romper los 78 bloques aparece `¡HAS GANADO!`.
+- [x] Pulsar P durante el juego congela bola y pala y muestra `PAUSA`. Pulsar P de nuevo reanuda la partida.
+- [x] En `won` o `lost`, Espacio o clic reinicia con 0 puntos, 3 vidas y 78 bloques.
+- [x] La velocidad de la bola es la misma en monitores de 60 Hz y de 144 Hz.
+- [x] Si el navegador bloquea el audio, el juego sigue funcionando sin errores no capturados.
 
 ## Decisiones
 
