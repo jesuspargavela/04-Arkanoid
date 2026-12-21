@@ -46,7 +46,7 @@ Conventions: canvas-logical pixel coordinates, origin top-left, `x, y` is a rect
 
 ### Skills
 
-The `/spec` and `/spec-impl` skills come from `Klerith/fernando-skills`, pinned in `skills-lock.json`. They live in `.agents/skills/` (pinned source) and are mirrored in `.claude/skills/` (what Claude Code loads); keep both copies identical. Both skills set `disable-model-invocation`: only the user starts them.
+The `/spec` and `/spec-impl` skills come from `Klerith/fernando-skills` and are installed **globally** for the user (`~/.agents/skills/`, linked from `~/.claude/skills/`), not in this repo. Both skills set `disable-model-invocation`: only the user starts them.
 
 - `/spec <descripción>` — clarifying questions in blocks of 3–5 (using `AskUserQuestion`), then writes `specs/NN-slug.md` in state `Borrador`. Writes no code and stops after saving.
 - `/spec-impl NN-slug` — refuses unless the state is `Aprobado`. Requires a clean working tree, creates/switches to branch `spec-NN-slug`, summarizes the spec, then implements the plan **one step at a time, pausing for review after each step**.
@@ -63,7 +63,7 @@ The `/spec` and `/spec-impl` skills come from `Klerith/fernando-skills`, pinned 
 
 ### Spec format (match it exactly)
 
-File name `specs/NN-slug.md`: two-digit sequential number + Spanish kebab-case slug (`01-mvp-jugable.md`, `02-niveles-velocidad.md`). Structure, following `.claude/skills/spec/template.md` but with Spanish headings:
+File name `specs/NN-slug.md`: two-digit sequential number + Spanish kebab-case slug (`01-mvp-jugable.md`, `02-niveles-velocidad.md`). Structure, following the global skill's `~/.claude/skills/spec/template.md` but with Spanish headings:
 
 ```markdown
 # SPEC NN — Título corto
